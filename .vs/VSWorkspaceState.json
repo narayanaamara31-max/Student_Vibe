@@ -1,0 +1,10 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\StudentVibe.Api",
+    "\\StudentVibe.Infrastructure",
+    "\\StudentVibe.Infrastructure\\Repositories"
+  ],
+  "SelectedNode": "\\StudentVibe.Infrastructure\\Repositories\\StudentRepository.cs",
+  "PreviewInSolutionExplorer": false
+}

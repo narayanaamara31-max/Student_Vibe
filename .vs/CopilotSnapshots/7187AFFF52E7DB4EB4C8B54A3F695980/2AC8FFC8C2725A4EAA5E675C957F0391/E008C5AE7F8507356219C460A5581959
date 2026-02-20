@@ -1,0 +1,57 @@
+﻿using Microsoft.EntityFrameworkCore;
+using StudentVibe.Infrastructure.Persistence;
+using StudentVibe.Application.Repositories;
+using StudentVibe.Infrastructure.Repositories;
+using StudentVibe.Application.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// DbContext with retry on failure
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(connectionString, sqlOptions => sqlOptions.EnableRetryOnFailure()));
+
+// Repositories
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+// Application services
+builder.Services.AddScoped<StudentService>();
+
+// Ensure infrastructure services are available
+// (DbContext already registered above from Infrastructure project)
+
+var app = builder.Build();
+
+// Ensure database is migrated on startup (logs error if migration/connection fails)
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        var db = services.GetRequiredService<AppDbContext>();
+        db.Database.Migrate();
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Database migration/connection failed. Check connection string and SQL Server accessibility.");
+    }
+}
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+// Redirect root to Swagger UI for convenience
+app.MapGet("/", () => Results.Redirect("/swagger"));
+app.Run();

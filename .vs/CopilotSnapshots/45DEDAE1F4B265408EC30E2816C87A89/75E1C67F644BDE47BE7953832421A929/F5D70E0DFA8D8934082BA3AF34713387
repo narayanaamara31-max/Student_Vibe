@@ -1,0 +1,35 @@
+﻿using Microsoft.EntityFrameworkCore;
+using StudentVibe.Api.Infrastructure.Persistence;
+using StudentVibe.Api.Application.Repositories;
+using StudentVibe.Api.Infrastructure.Repositories;
+using StudentVibe.Api.Application.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// DbContext
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Repositories
+builder.Services.AddScoped<IStudentRepository, StudentRepository>();
+// Application services
+builder.Services.AddScoped<StudentService>();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+
+app.UseHttpsRedirection();
+app.UseAuthorization();
+app.MapControllers();
+app.Run();

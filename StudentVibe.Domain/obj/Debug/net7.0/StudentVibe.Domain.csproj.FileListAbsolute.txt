@@ -1,0 +1,11 @@
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\bin\Debug\net7.0\StudentVibe.Domain.deps.json
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\bin\Debug\net7.0\StudentVibe.Domain.dll
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\bin\Debug\net7.0\StudentVibe.Domain.pdb
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.AssemblyInfoInputs.cache
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.AssemblyInfo.cs
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.csproj.CoreCompileInputs.cache
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.dll
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\refint\StudentVibe.Domain.dll
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\StudentVibe.Domain.pdb
+C:\New folder (2)\Student_Vibe\StudentVibe.Domain\obj\Debug\net7.0\ref\StudentVibe.Domain.dll
